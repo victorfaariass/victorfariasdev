@@ -1,0 +1,478 @@
+/* =========================================================
+   Victor Farias Corretor — folha de estilos compartilhada
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --azul-mar: #252627;
+  --azul-mar-escuro: #252627;
+  --areia: #EFE6D8;
+  --areia-clara: #F8F3EA;
+  --sol: #D9731C;
+  --sol-escuro: #B85B10;
+  --texto: #232323;
+  --branco: #FFFFFF;
+  --linha: #DCD1BC;
+
+  --fonte-display: 'Fraunces', serif;
+  --fonte-corpo: 'Inter', sans-serif;
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  font-family: var(--fonte-corpo);
+  color: var(--texto);
+  background: var(--areia-clara);
+  line-height: 1.6;
+}
+
+img{ max-width:100%; display:block; }
+
+a{ color: inherit; text-decoration: none; }
+
+h1, h2, h3{
+  font-family: var(--fonte-display);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow{
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sol);
+}
+
+/* ---------- Cabeçalho / Navegação ---------- */
+.cabecalho{
+  background: var(--azul-mar);
+  color: var(--branco);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav{
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.marca{
+  display:flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.marca .nome{
+  font-family: var(--fonte-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--branco);
+}
+
+.marca .creci{
+  font-size: 0.72rem;
+  color: var(--areia);
+  letter-spacing: 0.05em;
+}
+
+.menu{
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.menu a{
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"]{
+  border-color: var(--sol);
+  color: var(--sol);
+}
+
+/* ---------- Seções gerais ---------- */
+section{
+  padding: 72px 24px;
+}
+
+.secao-conteudo{
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.secao--mar{
+  background: var(--azul-mar);
+  color: var(--areia-clara);
+}
+
+.secao--mar .eyebrow{ color: #F0A868; }
+
+.secao--areia{
+  background: var(--areia);
+}
+
+.titulo-secao{
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  margin: 8px 0 18px;
+}
+
+.texto-lead{
+  font-size: 1.05rem;
+  max-width: 640px;
+  opacity: 0.92;
+}
+
+/* ---------- Hero (Home) ---------- */
+.hero{
+  background: linear-gradient(180deg, var(--azul-mar) 0%, var(--azul-mar-escuro) 100%);
+  color: var(--branco);
+  padding: 96px 24px 110px;
+}
+
+.hero-grid{
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero h1{
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  margin: 10px 0 18px;
+}
+
+.hero p{
+  font-size: 1.1rem;
+  max-width: 520px;
+  opacity: 0.9;
+  margin-bottom: 28px;
+}
+
+.hero-foto{
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+  border: 4px solid rgba(255,255,255,0.12);
+}
+
+.botao{
+  display: inline-block;
+  background: var(--sol);
+  color: var(--branco);
+  font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.98rem;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.botao:hover{
+  background: var(--sol-escuro);
+  transform: translateY(-1px);
+}
+
+.botao--fantasma{
+  background: transparent;
+  border: 1.5px solid var(--areia);
+  color: var(--branco);
+}
+
+.botao--fantasma:hover{
+  background: rgba(255,255,255,0.08);
+}
+
+/* ---------- Cartões de imóveis / diferenciais ---------- */
+.grade-3{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 36px;
+}
+
+.cartao{
+  background: var(--branco);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cartao:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(14,58,83,0.12);
+}
+
+.cartao img{ aspect-ratio: 4/3; object-fit: cover; }
+
+.cartao-corpo{ padding: 18px 20px; }
+
+.cartao-corpo h3{ font-size: 1.15rem; margin-bottom: 6px; }
+
+.cartao-corpo p{ font-size: 0.92rem; color: #555; }
+
+/* ---------- Prova social ---------- */
+.grade-depoimentos{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.depoimento{
+  background: var(--branco);
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid var(--linha);
+}
+
+.depoimento-topo{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.depoimento-topo img{
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.depoimento-topo strong{ display:block; font-size: 0.98rem; }
+.depoimento-topo span{ font-size: 0.82rem; color: #666; }
+
+.depoimento p{ font-size: 0.93rem; color: #444; font-style: italic; }
+
+.estrelas{ color: var(--sol); font-size: 0.85rem; margin-top: 10px; }
+
+/* ---------- Tabelas de produtos ---------- */
+.tabela-imoveis{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+  background: var(--branco);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(14,58,83,0.08);
+}
+
+.tabela-imoveis thead{
+  background: var(--azul-mar);
+  color: var(--branco);
+}
+
+.tabela-imoveis th{
+  text-align: left;
+  padding: 14px 18px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tabela-imoveis td{
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--linha);
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+.tabela-imoveis tbody tr:last-child td{ border-bottom: none; }
+
+.tabela-imoveis tbody tr:hover{ background: var(--areia-clara); }
+
+.tabela-imoveis img{
+  width: 92px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.preco{
+  font-weight: 700;
+  color: var(--azul-mar);
+}
+
+/* ---------- Sobre ---------- */
+.linha-tempo{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.linha-tempo .item{
+  border-top: 3px solid var(--sol);
+  padding-top: 16px;
+}
+
+.valores{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.valores .item{
+  background: var(--areia-clara);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+/* ---------- Contato ---------- */
+.grade-contato{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.canal{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 22px;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.canal:hover{
+  box-shadow: 0 12px 26px rgba(14,58,83,0.12);
+  transform: translateY(-2px);
+}
+
+.canal .icone{
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: var(--areia);
+}
+
+.canal strong{ display:block; font-size: 1.02rem; }
+.canal span{ font-size: 0.88rem; color: #666; }
+
+.formulario{
+  max-width: 620px;
+  margin: 36px auto 0;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  padding: 34px;
+}
+
+.campo{
+  margin-bottom: 20px;
+}
+
+.campo label{
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--azul-mar);
+}
+
+.campo input{
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.96rem;
+  background: var(--areia-clara);
+}
+
+.campo input:focus{
+  outline: 2px solid var(--sol);
+  outline-offset: 1px;
+  background: var(--branco);
+}
+
+.linha-dupla{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape{
+  background: var(--azul-mar-escuro);
+  color: var(--areia);
+  padding: 44px 24px 26px;
+}
+
+.rodape-grade{
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.rodape h4{
+  font-family: var(--fonte-corpo);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sol);
+  margin-bottom: 14px;
+}
+
+.rodape p, .rodape li{ font-size: 0.9rem; opacity: 0.85; }
+
+.rodape ul{ list-style: none; display:flex; flex-direction: column; gap: 8px; }
+
+.rodape-baixo{
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-top: 20px;
+  font-size: 0.8rem;
+  opacity: 0.65;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px){
+  .hero-grid{ grid-template-columns: 1fr; }
+  .grade-3, .grade-depoimentos, .linha-tempo, .valores{ grid-template-columns: 1fr; }
+  .grade-contato{ grid-template-columns: 1fr; }
+  .rodape-grade{ grid-template-columns: 1fr; }
+  .linha-dupla{ grid-template-columns: 1fr; }
+  .menu{ gap: 16px; font-size: 0.88rem; }
+  .tabela-imoveis{ display:block; overflow-x:auto; }
+}
